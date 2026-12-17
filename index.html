@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCPE Import — Download do APK</title>
+<meta name="description" content="MCPE Import by MrShadowXM: importe packs e crie skin packs para o Minecraft Bedrock no Android.">
+<link rel="icon" href="assets/icone.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{
+  --stone:#7f7f7f; --stone-d:#4a4a4a; --stone-l:#c6c6c6;
+  --grass:#5fae3a; --grass-d:#3d7a22; --dirt:#8b5a2b; --dirt-d:#5b3a1a;
+  --purple:#b14cff; --ink:#1b1b1b; --paper:#e9e4f7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'VT323',monospace;font-size:22px;line-height:1.3;color:var(--ink);
+  background:#bdb8ff url(assets/fundo.jpg) center top/cover fixed;
+  image-rendering:pixelated;
+}
+body::before{content:"";position:fixed;inset:0;background:rgba(20,10,40,.35);z-index:-1}
+h1,h2,h3,.px{font-family:'Press Start 2P','Courier New',monospace;font-weight:400}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+
+/* Blocos estilo Minecraft */
+.panel{
+  background:var(--paper);border:4px solid #000;
+  box-shadow:inset 4px 4px 0 #fff,inset -4px -4px 0 #a9a2c7,8px 8px 0 rgba(0,0,0,.45);
+  padding:22px;
+}
+.dark{background:#2b2b2b;color:#eee;box-shadow:inset 4px 4px 0 #555,inset -4px -4px 0 #111,8px 8px 0 rgba(0,0,0,.45)}
+
+/* Topo com grama */
+.grass{height:28px;background:
+  linear-gradient(var(--grass) 0 70%,var(--grass-d) 70%) ,var(--grass);
+  border-bottom:4px solid #000}
+nav{background:#222;border-bottom:4px solid #000}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;font-size:20px;margin-left:16px}
+nav a:hover{color:#8cff5a}
+nav .brand{display:flex;align-items:center;gap:10px;color:#fff;font-family:'Press Start 2P';font-size:11px;text-decoration:none;margin:0}
+nav img{width:34px;height:34px;border:3px solid #000}
+
+/* Hero */
+.hero{padding:48px 0 28px;text-align:center}
+.hero .title{width:min(720px,94%);filter:drop-shadow(0 8px 0 rgba(0,0,0,.35));animation:float 3s steps(6) infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.hero p{margin:22px auto 0;max-width:620px;font-size:26px;color:#fff;text-shadow:3px 3px 0 #000}
+.tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.tag{background:#000;color:#8cff5a;padding:6px 12px;font-size:20px;border:3px solid #8cff5a}
+
+/* Botão */
+.btn{
+  display:inline-block;text-decoration:none;cursor:pointer;
+  font-family:'Press Start 2P';font-size:14px;color:#fff;text-shadow:3px 3px 0 #3a3a3a;
+  background:var(--stone);padding:20px 28px;border:4px solid #000;
+  box-shadow:inset 4px 4px 0 #b9b9b9,inset -4px -4px 0 var(--stone-d);
+}
+.btn:hover{background:#6f8f4f;box-shadow:inset 4px 4px 0 #a8d98a,inset -4px -4px 0 #3d5e24}
+.btn:active{transform:translate(3px,3px)}
+.btn.big{font-size:16px;padding:24px 34px;background:var(--grass);box-shadow:inset 4px 4px 0 #a0e070,inset -4px -4px 0 var(--grass-d)}
+.btn.big:hover{background:#6fc247}
+.cta{margin-top:30px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.cta small{color:#fff;font-size:20px;text-shadow:2px 2px 0 #000}
+
+section{padding:34px 0}
+h2{font-size:18px;color:#fff;text-shadow:4px 4px 0 #000;margin-bottom:22px;line-height:1.6}
+h2 span{color:#8cff5a}
+h3{font-size:12px;line-height:1.7;margin-bottom:10px;color:#3d1f7a}
+.dark h3{color:#8cff5a}
+
+/* Ficha técnica */
+.about{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:start}
+.about img{width:100%;border:4px solid #000;box-shadow:6px 6px 0 rgba(0,0,0,.4)}
+.about p+p{margin-top:12px}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:20px}
+.spec{background:#2b2b2b;color:#fff;border:3px solid #000;padding:10px 12px}
+.spec b{display:block;font-family:'Press Start 2P';font-size:9px;color:#8cff5a;margin-bottom:6px}
+.hash{word-break:break-all;font-size:17px}
+
+/* Recursos */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.feat{background:var(--paper);border:4px solid #000;padding:18px 18px 18px 18px;box-shadow:inset 4px 4px 0 #fff,inset -4px -4px 0 #a9a2c7,6px 6px 0 rgba(0,0,0,.4)}
+.feat .ic{width:44px;height:44px;margin-bottom:12px;display:grid;place-items:center;font-size:26px;
+  background:var(--dirt);border:3px solid #000;box-shadow:inset 0 10px 0 var(--grass)}
+.feat ul{margin:8px 0 0 20px}
+
+/* Passos */
+.steps{counter-reset:s;display:grid;gap:14px}
+.step{display:flex;gap:16px;align-items:flex-start;background:#2b2b2b;color:#eee;border:4px solid #000;padding:14px 16px;box-shadow:6px 6px 0 rgba(0,0,0,.4)}
+.step::before{counter-increment:s;content:counter(s);flex:none;width:44px;height:44px;display:grid;place-items:center;
+  font-family:'Press Start 2P';font-size:14px;color:#000;background:#8cff5a;border:3px solid #000}
+.step b{color:#8cff5a;font-weight:400}
+
+/* Créditos */
+.credits{display:grid;grid-template-columns:180px 1fr;gap:24px;align-items:center}
+.credits img{width:100%;border:4px solid #000;box-shadow:6px 6px 0 rgba(0,0,0,.5)}
+.credits .name{font-family:'Press Start 2P';font-size:20px;color:#d58bff;text-shadow:3px 3px 0 #000;margin:6px 0 10px;word-break:break-word}
+
+.warn{margin-top:20px;border:3px dashed #000;background:#fff3b0;padding:12px 14px}
+footer{margin-top:30px;background:#222;border-top:4px solid #000;color:#bbb;text-align:center;padding:22px 16px;font-size:20px}
+footer b{color:#d58bff;font-weight:400}
+.dirt{height:18px;background:var(--dirt);border-top:4px solid #000}
+
+@media(max-width:640px){
+  body{font-size:20px}
+  .about,.credits{grid-template-columns:1fr}
+  .about img,.credits img{max-width:180px}
+  .btn,.btn.big{font-size:12px;padding:18px 20px}
+  h2{font-size:14px}
+  nav a{margin-left:10px}
+}
+@media(prefers-reduced-motion:reduce){.hero .title{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="grass"></div>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#topo"><img src="assets/icone.jpg" alt="Ícone do MCPE Import">MCPE IMPORT</a>
+    <div>
+      <a href="#sobre">Sobre</a><a href="#recursos">Funções</a><a href="#instalar">Instalar</a><a href="#creditos">Créditos</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="topo">
+  <div class="wrap">
+    <img class="title" src="assets/titulo.png" alt="MCPE Import by MrShadowXM">
+    <p>Importe seus packs para o Minecraft e crie seus próprios skin packs direto do celular.</p>
+    <div class="tags"><span class="tag">Android</span><span class="tag">Minecraft Bedrock</span><span class="tag">Grátis</span></div>
+    <div class="cta">
+      <a class="btn big" href="MCPE_Import.apk" download>⬇ BAIXAR APK</a>
+      <small>MCPE_Import.apk · 6,0 MB</small>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="sobre">
+  <h2>📖 SOBRE O <span>APK</span></h2>
+  <div class="panel">
+    <div class="about">
+      <img src="assets/icone.jpg" alt="Ícone do aplicativo">
+      <div>
+        <h3>O que é o MCPE Import?</h3>
+        <p>O <b>MCPE Import</b> é um aplicativo para Android que facilita levar conteúdo para o <b>Minecraft Bedrock (Pocket Edition)</b>. Em vez de procurar arquivos em gerenciadores e torcer para o jogo reconhecê-los, você escolhe o que quer usar no app, ele confere se está tudo certo e abre o Minecraft para concluir a importação.</p>
+        <p>Além de importar, o app tem um <b>criador de skin packs</b>: você junta suas skins, dá um nome ao pacote e o MCPE Import monta o arquivo pronto para o jogo, com visualização em 3D para conferir o resultado antes.</p>
+      </div>
+    </div>
+    <div class="specs">
+      <div class="spec"><b>NOME</b>MCPE Import</div>
+      <div class="spec"><b>PACOTE</b>com.mcpeimport</div>
+      <div class="spec"><b>TAMANHO</b>6,0 MB</div>
+      <div class="spec"><b>PLATAFORMA</b>Android</div>
+      <div class="spec"><b>JOGO ALVO</b>Minecraft (com.mojang.minecraftpe)</div>
+      <div class="spec"><b>AUTOR</b>MrShadowXM</div>
+    </div>
+    <div class="spec" style="margin-top:12px"><b>SHA-256 DO ARQUIVO</b><span class="hash">c0071db1f0583c03bdc61368e7906cc8557fbea423a7eee691c69cc252fba5cc</span></div>
+  </div>
+</section>
+
+<section id="recursos">
+  <h2>⛏ FUNÇÕES <span>EXPLICADAS</span></h2>
+  <div class="grid">
+
+    <article class="feat">
+      <div class="ic">📦</div>
+      <h3>Importação de packs</h3>
+      <p>Selecione um ou vários arquivos de uma vez. O app mostra quantos arquivos foram selecionados e os prepara para o Minecraft.</p>
+      <ul>
+        <li>Seleção múltipla de arquivos</li>
+        <li>Barra de progresso durante a preparação</li>
+        <li>Envio direto para o Minecraft instalado</li>
+      </ul>
+    </article>
+
+    <article class="feat">
+      <div class="ic">🔍</div>
+      <h3>Análise automática</h3>
+      <p>Antes de importar, o analisador de packs lê o conteúdo do arquivo, identifica o tipo de pack e procura problemas, evitando importações que falham sem explicação.</p>
+      <ul>
+        <li>Detecta o tipo do pack</li>
+        <li>Valida arquivos ZIP</li>
+        <li>Avisa quando o ZIP é inválido</li>
+      </ul>
+    </article>
+
+    <article class="feat">
+      <div class="ic">🎮</div>
+      <h3>Abertura direta no Minecraft</h3>
+      <p>Depois da verificação, o MCPE Import entrega o arquivo ao Minecraft por um compartilhamento seguro (FileProvider), sem você precisar copiar nada para pastas do jogo. Se o Minecraft não estiver instalado, o app avisa.</p>
+    </article>
+
+    <article class="feat">
+      <div class="ic">🧑‍🎨</div>
+      <h3>Criador de Skin Packs</h3>
+      <p>Monte seu próprio pacote de skins em poucos toques.</p>
+      <ul>
+        <li>Dê um nome ao Skinpack</li>
+        <li>Adicione quantas skins quiser, cada uma com nome</li>
+        <li>Escolha o modelo do personagem (clássico ou slim/braço fino)</li>
+        <li>O app gera o pack já no formato que o Minecraft entende</li>
+      </ul>
+    </article>
+
+    <article class="feat">
+      <div class="ic">🧊</div>
+      <h3>Visualização 3D da skin</h3>
+      <p>Veja a skin em 3D antes de importar. Assim você confere cores, camadas e o encaixe no modelo do personagem sem precisar abrir o jogo.</p>
+    </article>
+
+    <article class="feat">
+      <div class="ic">✅</div>
+      <h3>Validador de texturas PNG</h3>
+      <p>Cada skin precisa de uma textura PNG válida. O app verifica a imagem e informa o que está errado, como skin sem nome, textura ausente ou arquivo inadequado, com dicas para corrigir.</p>
+    </article>
+
+    <article class="feat">
+      <div class="ic">📚</div>
+      <h3>Biblioteca do app</h3>
+      <p>Seus skin packs e importações ficam guardados numa biblioteca dentro do app, para você reutilizar, editar ou importar de novo quando quiser. Remover um item da biblioteca não desfaz o que já foi importado no Minecraft.</p>
+    </article>
+
+    <article class="feat">
+      <div class="ic">✏️</div>
+      <h3>Editor</h3>
+      <p>Abra um skin pack da biblioteca e ajuste nome e skins, depois gere o pacote novamente com as alterações.</p>
+    </article>
+
+    <article class="feat">
+      <div class="ic">🎨</div>
+      <h3>Interface com tema Minecraft</h3>
+      <p>Visual moderno em Material Design com identidade inspirada no jogo, feito para ser simples de usar no celular, mesmo para quem nunca importou um pack.</p>
+    </article>
+
+  </div>
+</section>
+
+<section id="instalar">
+  <h2>🛠 COMO <span>INSTALAR</span></h2>
+  <div class="steps">
+    <div class="step"><div><b>Baixe o APK</b> tocando no botão “Baixar APK” acima.</div></div>
+    <div class="step"><div><b>Permita fontes desconhecidas.</b> Ao abrir o arquivo, o Android pede permissão para instalar apps fora da Play Store. Autorize para o navegador ou gerenciador de arquivos que você está usando.</div></div>
+    <div class="step"><div><b>Instale</b> tocando em “Instalar” e depois em “Abrir”.</div></div>
+    <div class="step"><div><b>Escolha seus arquivos</b> no app. Ele verifica e prepara tudo.</div></div>
+    <div class="step"><div><b>Conclua no Minecraft.</b> O jogo abre e finaliza a importação. Seu conteúdo aparece nas configurações de armazenamento ou no menu de skins, conforme o tipo do pack.</div></div>
+  </div>
+  <div class="warn">⚠ Para importar é necessário ter o <b>Minecraft Bedrock</b> instalado no aparelho. Este app é um projeto independente e não é afiliado à Mojang nem à Microsoft.</div>
+</section>
+
+<section id="creditos">
+  <h2>💜 <span>CRÉDITOS</span></h2>
+  <div class="panel dark">
+    <div class="credits">
+      <img src="assets/mrshadowxm.png" alt="MrShadowXM">
+      <div>
+        <h3>Criado e desenvolvido por</h3>
+        <div class="name">MrShadowXM</div>
+        <p>Todo o aplicativo MCPE Import, incluindo design, identidade visual e programação, é obra de <b style="color:#d58bff">MrShadowXM</b>. Se o app te ajudou, compartilhe com seus amigos e dê o crédito ao criador.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="text-align:center;padding:10px 0 40px">
+  <a class="btn big" href="MCPE_Import.apk" download>⬇ BAIXAR MCPE IMPORT</a>
+</div>
+</main>
+
+<div class="dirt"></div>
+<footer>
+  MCPE Import © <script>document.write(new Date().getFullYear())</script> · Feito por <b>MrShadowXM</b><br>
+  Minecraft é marca registrada da Mojang AB / Microsoft. Site não oficial.
+</footer>
+</body>
+</html>
